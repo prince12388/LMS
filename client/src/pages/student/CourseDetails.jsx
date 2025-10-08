@@ -1,48 +1,40 @@
-import React, { useContext, useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { AppContext } from "../../context/AppContext";
-import Loading from "../../components/students/Loading";
-import { assets } from "../../assets/assets";
-import humanizeDuration from "humanize-duration";
-import Footer from "../../components/students/Footer";
-import Youtube from "react-youtube";
+ import React, { useContext, useEffect, useState } from 'react'
+import { useParams } from 'react-router-dom';
+import { AppContext } from '../../context/AppContext';
+import Loading from '../../components/students/Loading';
+import { assets } from '../../assets/assets';
+import humanizeDuration from 'humanize-duration';
+import Youtube from 'react-youtube';
 // ...existing code...
 
-const CourseDetails = () => {
-  const { id } = useParams();
 
-  const [courseData, setCourseData] = useState(null);
-  const [openSections, setopenSections] = useState({});
-  const [isAlreadyEnrolled, setisAlreadyEnrolled] = useState(false);
-  const [playerData, setPlayerData] = useState(null);
+  const CourseDetails = () => {
 
-  const {
-    allCourses,
-    calculateRating,
-    calculateNoOfLectures,
-    calculateCourseDuration,
-    calculateChapterTime,
-    currency,
-  } = useContext(AppContext);
+    const {id} = useParams()
 
-  const fetchCourseDetails = async () => {
-    if (!allCourses || allCourses.length === 0) return;
-    const findCourse = allCourses.find((course) => course._id === id);
-    setCourseData(findCourse || null);
-  };
+    const [courseData, setCourseData] = useState(null)
+        const [openSections, setOpenSections] = useState({})
+          const [isAlreadyEnrolled, setisAlreadyEnrolled] = useState(false)
+            const [playerData, setPlayerData] = useState(null)
 
-  useEffect(() => {
-    fetchCourseDetails();
-    // re-run when allCourses is populated or when route id changes
-  }, [allCourses, id]);
+    const {allCourses, calculateRating,calculateNoOfLectures, calculateCourseDuration, calculateChapterTime  , currency} = useContext(AppContext)
 
-  const toggleSection = (index) => {
-    setopenSections((prevState) => ({
-      ...prevState,
-      [index]: !prevState[index],
-    }));
-    console.log("toggleSection", index);
-  };
+    const fetchCourseDetails = async () => {
+      const findCourse = allCourses.find(course => course._id === id);
+      setCourseData(findCourse);
+    }
+
+    useEffect(()=>{
+      fetchCourseDetails()
+    },[allCourses])
+
+    const toggleSection = (index) => {
+      setOpenSections((prev) => ({
+        ...prev,
+        [index]: !prev[index],
+      }));
+    };
+
 
   if (!courseData || !courseData.courseTitle || !courseData.courseDescription) {
     return <Loading />;
@@ -181,7 +173,39 @@ const CourseDetails = () => {
               <div className="mt-3 text-xs text-gray-600">
                 <strong>openSections:</strong> {JSON.stringify(openSections)}
               </div>
-            </div>
+
+             </div>
+
+             <div className='py-20 text-sm md:text-default'>
+              <h3 className='text-xl font-semibold text-gray-800'>Course Description</h3>
+                <p className='pt-3 rich-text' 
+                 dangerouslySetInnerHTML={{ __html: courseData.courseDescription ? courseData.courseDescription : '' }}></p>
+             </div>
+
+
+        </div>
+        {/*Right column */}
+        <div className='max-w-course-card z-10 shadow-custom-card  rounded-t md:rounded-none overflow-hidden bg-white mmin-w-[300px] sm:min-w[420px]'>
+          
+          {
+             playerData ? 
+                  <Youtube
+                    videoId={playerData.videoId}
+                    opts={{ playerVars: { autoplay: 1 } }}
+                    iframeClassName="w-full aspect-video"
+                  />
+                 : 
+                  <img className='w-full aspect-video object-cover' src={courseData.courseThumbnail} alt={courseData.courseTitle} />
+                
+          }
+          
+          
+          <div className='p-5'>
+            <div className='flex items-center gap-2 '>
+                
+                  <img className='w-3.5' src={assets.time_left_clock_icon} alt="time left clock icon" />
+                
+            <p className='text-red-500'><span className='font-medium'>5 days</span>left at the price !</p>
           </div>
 
           <div className="py-20 text-sm md:text-default">
@@ -282,8 +306,9 @@ const CourseDetails = () => {
           </div>
         </div>
       </div>
+  </div>
     </>
   );
 };
 
-export default CourseDetails;
+export default CourseDetails

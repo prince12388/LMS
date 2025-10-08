@@ -3,15 +3,16 @@ import { dummyCourses } from '../assets/assets';
 import { useNavigate } from 'react-router-dom';
 import humanizeDuration from 'humanize-duration';
 
-export const AppContext = createContext()
+export const AppContext = createContext();
 
 export const AppContextProvider = (props)=>{
 
     const currency = import.meta.env.VITE_CURRENCY
-    const navigate = useNavigate()
+    const navigate = useNavigate();
 
     const [allCourses, setAllCourses] =useState([])
     const [isEducator, setIsEducator] =useState(true)
+    const [enrolledCourses, setEnrolledCourses] = useState([])
 
     // Fetch All Courses
     const fetchAllCourses =async ()=>{
@@ -60,17 +61,24 @@ export const AppContextProvider = (props)=>{
 
 
     }
-
+    //fetch user enrolled courses
+  const fetchEnrolledCourses = async()=>{
+    setEnrolledCourses(dummyCourses)
+  }
 
 
     useEffect(()=>{
         fetchAllCourses()
+        fetchEnrolledCourses()
     },[])
 
      
 
     const value = {
-        currency,allCourses, navigate, calculateRating,isEducator, setIsEducator,  calculateNoOfLectures, calculateCourseDuration, calculateChapterTime
+        currency,allCourses, navigate,
+         calculateRating,isEducator, setIsEducator, 
+          calculateNoOfLectures, calculateCourseDuration,
+           calculateChapterTime,enrolledCourses , fetchEnrolledCourses
 
     }
 
@@ -79,4 +87,4 @@ export const AppContextProvider = (props)=>{
             {props.children}
         </AppContext.Provider>
     )
-}
+};

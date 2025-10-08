@@ -1,9 +1,9 @@
-import React, { useContext, useEffect, useState } from "react";
-import { AppContext } from "../../context/AppContext";
-import SearchBar from "../../components/students/SearchBar";
-import { useParams } from "react-router-dom";
-import CourseCard from "../../components/students/CourseCard";
-import { assets } from "../../assets/assets";
+import React, { useContext, useEffect, useState } from 'react'
+import { AppContext } from '../../context/AppContext'
+import SearchBar from '../../components/students/SearchBar'
+import { useParams } from 'react-router-dom'
+import CourseCard from '../../components/students/CourseCard'
+import { assets } from '../../assets/assets'
 
 const CoursesList = () => {
   const { navigate, allCourses } = useContext(AppContext);
@@ -62,6 +62,8 @@ const CoursesList = () => {
           ))}
         </div>
       </div>
+    </div>
+    
     </>
   );
 };
