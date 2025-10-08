@@ -7,7 +7,7 @@ import CallToAction from '../../components/students/CallToAction'
 
 const Home = () => {
   return (
-    <div className='flex flex-col items-center space-y-7 text-center'>
+    <div className="flex flex-col items-center space-y-7 text-center">
       <Hero />
       <Companies/>
       <CoursesSection/>
@@ -15,7 +15,7 @@ const Home = () => {
   <CallToAction/>
 
     </div>
-  )
-}
+  );
+};
 
-export default Home
+export default Home;
