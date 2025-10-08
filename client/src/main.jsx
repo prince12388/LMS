@@ -39,11 +39,11 @@ createRoot(root).render(
   <StrictMode>
     {PUBLISHABLE_KEY ? (
       <BrowserRouter>
-        <ClerkProvider publishableKey={PUBLISHABLE_KEY} afterSignOutUrl='/'>
-          <AppContextProvider>
-            <App />
-          </AppContextProvider>
-        </ClerkProvider>
+          <ClerkProvider publishableKey={PUBLISHABLE_KEY} afterSignOutUrl='/'>
+            <AppContextProvider>
+              <App />
+            </AppContextProvider>
+          </ClerkProvider>
       </BrowserRouter>
     ) : (
       <MissingKey />

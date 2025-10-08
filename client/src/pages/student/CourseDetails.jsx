@@ -1,10 +1,9 @@
-import React, { useContext, useEffect, useState } from 'react'
+ import React, { useContext, useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom';
 import { AppContext } from '../../context/AppContext';
 import Loading from '../../components/students/Loading';
 import { assets } from '../../assets/assets';
 import humanizeDuration from 'humanize-duration';
-import Footer from '../../components/students/Footer';
 import Youtube from 'react-youtube';
 // ...existing code...
 
@@ -14,7 +13,7 @@ import Youtube from 'react-youtube';
     const {id} = useParams()
 
     const [courseData, setCourseData] = useState(null)
-        const [openSections, setopenSections] = useState({})
+        const [openSections, setOpenSections] = useState({})
           const [isAlreadyEnrolled, setisAlreadyEnrolled] = useState(false)
             const [playerData, setPlayerData] = useState(null)
 
@@ -27,14 +26,14 @@ import Youtube from 'react-youtube';
 
     useEffect(()=>{
       fetchCourseDetails()
-    },[])
+    },[allCourses])
 
     const toggleSection = (index) => {
-      setopenSections((prevState) => ({
-        ...prevState,
-        [index]: !prevState[index],
+      setOpenSections((prev) => ({
+        ...prev,
+        [index]: !prev[index],
       }));
-    }
+    };
 
 
   if (!courseData || !courseData.courseTitle || !courseData.courseDescription) {
@@ -132,15 +131,15 @@ import Youtube from 'react-youtube';
         <div className='max-w-course-card z-10 shadow-custom-card  rounded-t md:rounded-none overflow-hidden bg-white mmin-w-[300px] sm:min-w[420px]'>
           
           {
-             playerData ? (
+             playerData ? 
                   <Youtube
                     videoId={playerData.videoId}
                     opts={{ playerVars: { autoplay: 1 } }}
                     iframeClassName="w-full aspect-video"
                   />
-                ) : (
+                 : 
                   <img className='w-full aspect-video object-cover' src={courseData.courseThumbnail} alt={courseData.courseTitle} />
-                )
+                
           }
           
           
@@ -197,9 +196,7 @@ import Youtube from 'react-youtube';
 
         </div>
       </div>
-      </div>
-
-      <footer />
+  </div>
     </>
   );
 }

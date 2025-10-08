@@ -44,6 +44,8 @@ const App = () => {
         <Route path="/course/:id" element={<CourseDetails />} />
         <Route path="/my-enrollments" element={<MyEnrollments />} />
         <Route path="/player/:courseId/:lectureId" element={<Player />} />
+        {/* newly added line  */}
+        <Route path='/player/:id' element={<Player/>}/>
       </Route>
 
       {/* Educator-facing routes */}
